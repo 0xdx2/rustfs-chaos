@@ -1,0 +1,122 @@
+{
+  "run_id": "99bae088-cfb4-438b-9b36-7f7e2e2365ed",
+  "scenario_name": "rustfs-kind-4x4-all-chaos",
+  "seed": 20260313,
+  "target_mode": "physical",
+  "replay_hint": {
+    "workload_driver": "MinioWarp",
+    "s3_endpoints": [
+      "http://localhost:9002"
+    ],
+    "matrix_profiles": [],
+    "lifecycle_actions": [],
+    "notes": [
+      "Use same scenario config + seed to replay deterministic/random order",
+      "For minio_warp, ensure warp binary and args are identical"
+    ]
+  },
+  "phases": [
+    {
+      "phase": "init",
+      "started_at": "2026-03-16T08:33:37.992356Z",
+      "ended_at": "2026-03-16T08:33:38.135324Z",
+      "notes": null
+    },
+    {
+      "phase": "baseline",
+      "started_at": "2026-03-16T08:33:38.135783Z",
+      "ended_at": "2026-03-16T08:33:58.162559Z",
+      "notes": null
+    },
+    {
+      "phase": "warmup",
+      "started_at": "2026-03-16T08:33:58.162572Z",
+      "ended_at": "2026-03-16T08:34:28.188274Z",
+      "notes": null
+    },
+    {
+      "phase": "inject",
+      "started_at": "2026-03-16T08:34:28.188303Z",
+      "ended_at": "2026-03-16T08:35:06.787923Z",
+      "notes": null
+    },
+    {
+      "phase": "observe",
+      "started_at": "2026-03-16T08:35:06.790569Z",
+      "ended_at": "2026-03-16T08:36:06.848999Z",
+      "notes": null
+    },
+    {
+      "phase": "recover",
+      "started_at": "2026-03-16T08:36:06.849026Z",
+      "ended_at": "2026-03-16T08:38:59.955444Z",
+      "notes": null
+    },
+    {
+      "phase": "inject",
+      "started_at": "2026-03-16T08:38:59.957981Z",
+      "ended_at": "2026-03-16T08:39:15.969017Z",
+      "notes": null
+    },
+    {
+      "phase": "observe",
+      "started_at": "2026-03-16T08:39:15.969507Z",
+      "ended_at": "2026-03-16T08:40:16.040385Z",
+      "notes": null
+    },
+    {
+      "phase": "recover",
+      "started_at": "2026-03-16T08:40:16.040410Z",
+      "ended_at": "2026-03-16T08:40:53.054940Z",
+      "notes": null
+    },
+    {
+      "phase": "validate",
+      "started_at": "2026-03-16T08:41:48.693837Z",
+      "ended_at": "2026-03-16T08:41:52.475783Z",
+      "notes": null
+    },
+    {
+      "phase": "report",
+      "started_at": "2026-03-16T08:41:52.475801Z",
+      "ended_at": "2026-03-16T08:41:52.475807Z",
+      "notes": null
+    }
+  ],
+  "attack_handles": [
+    {
+      "id": "962d2204-bb74-4b60-bd29-94334e0cbbed",
+      "kind": "PodChaos",
+      "namespace": null,
+      "injected_at": "2026-03-16T08:35:06.787911Z"
+    },
+    {
+      "id": "0a09057f-a6c0-4821-9043-1bcc33b2f909",
+      "kind": "NetworkChaos",
+      "namespace": null,
+      "injected_at": "2026-03-16T08:39:15.969008Z"
+    }
+  ],
+  "slo_samples": [
+    {
+      "timestamp_ms": 1773650018150,
+      "rate_5xx": 1.0,
+      "p99_read_ms": 0.0,
+      "p99_write_ms": 0.0,
+      "throughput_rps": 0.0
+    }
+  ],
+  "log_entries": [],
+  "validation": {
+    "object_checks": 0,
+    "object_failures": 0,
+    "metadata_ok": true,
+    "replica_ok": null,
+    "finished_at": "2026-03-16T08:41:52.475778Z"
+  },
+  "verdict": {
+    "status": "pass"
+  },
+  "started_at": "2026-03-16T08:33:37.991425Z",
+  "ended_at": "2026-03-16T08:41:52.475929Z"
+}

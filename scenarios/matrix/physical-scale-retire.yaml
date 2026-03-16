@@ -1,0 +1,92 @@
+suite:
+  name: "rustfs-physical-scale-retire"
+  target:
+    mode: physical
+    namespace: rustfs
+    chaosd_nodes:
+      - host: 192.168.31.101
+        port: 31767
+      - host: 192.168.31.102
+        port: 31767
+      - host: 192.168.31.103
+        port: 31767
+  observability:
+    prometheus: http://192.168.31.200:9090
+  stop_conditions:
+    max_5xx_rate: 0.2
+    unrecovered_minutes: 30
+    abort_on_corruption: true
+
+workload:
+  clients: 128
+  driver: minio_warp
+  duration: 2h
+  s3:
+    endpoint: http://192.168.31.101:9000
+    endpoints:
+      - http://192.168.31.101:9000
+      - http://192.168.31.102:9000
+      - http://192.168.31.103:9000
+      - http://192.168.31.104:9000
+    access_key: rustfsadmin
+    secret_key: rustfsadmin
+    bucket: rustfs-chaos-bench
+    region: us-east-1
+    force_path_style: true
+  warp:
+    binary: warp
+    operation: mixed
+    args:
+      - "{operation}"
+      - "--host"
+      - "{host}"
+      - "--access-key"
+      - "{access_key}"
+      - "--secret-key"
+      - "{secret_key}"
+      - "--bucket"
+      - "{bucket}"
+      - "--concurrent"
+      - "{clients}"
+      - "--duration"
+      - "{duration}"
+    extra_args:
+      - "--obj.size"
+      - "64KiB"
+    burst_secs: 30
+  scenario_matrix:
+    target_modes: [physical]
+    profiles:
+      - scale_retire_stress
+      - threads_128_all_chaos
+    collect_perf_metrics: true
+  lifecycle_actions:
+    - name: retire-node-a
+      action: retire
+      trigger: during_chaos
+      node: 192.168.31.101
+      collect_for: 10m
+    - name: scale-in-after-retire
+      action: scale_in
+      trigger: after_chaos
+      node: 192.168.31.102
+      replicas: 3
+      collect_for: 10m
+
+chaos:
+  strategy: deterministic
+  seed: 20260313
+  steps:
+    - name: physical-process-kill
+      kind: process
+      duration: 120s
+      risk_level: medium
+      spec:
+        process: rustfs-osd
+        signal: 9
+
+validation:
+  object_hash: true
+  metadata: true
+  replica: false
+  sample_size: 1200

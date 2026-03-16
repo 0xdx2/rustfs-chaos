@@ -1,0 +1,107 @@
+suite:
+  name: "rustfs-storm-combined"
+  target:
+    mode: k8s
+    namespace: rustfs
+    kubeconfig: /Users/damonxue/.kube/config
+  observability:
+    prometheus: "http://prometheus-server.monitoring.svc.cluster.local:9090"
+  stop_conditions:
+    max_5xx_rate: 0.35          # slightly more lenient for storm scenario
+    unrecovered_minutes: 20
+    abort_on_corruption: true
+
+workload:
+  clients: 800
+  duration: 4h
+  s3:
+    endpoint: "http://s3.rustfs.local:9000"
+    access_key: "${S3_ACCESS_KEY}"
+    secret_key: "${S3_SECRET_KEY}"
+    bucket: "rustfs-chaos-storm"
+    region: "us-east-1"
+  object_sizes_bytes:
+    - 4096
+    - 65536
+    - 1048576
+
+# ── Storm strategy ─────────────────────────────────────────────────────────────
+# All steps in a storm run are submitted as a Chaos Mesh Workflow (Parallel),
+# so they fire simultaneously instead of sequentially.
+chaos:
+  strategy: storm
+  seed: 98765432    # fixed seed for reproducibility of this reference scenario
+  steps:
+    # ── Concurrent fault 1: OSD pod kill ──────────────────────────────────────
+    - name: "storm-osd-podkill"
+      kind: PodChaos
+      duration: "180s"
+      risk_level: medium
+      spec:
+        action: pod-kill
+        mode: one
+        selector:
+          namespaces:
+            - rustfs
+          labelSelectors:
+            "app.kubernetes.io/component": "osd"
+
+    # ── Concurrent fault 2: network delay between OSD and gateway ─────────────
+    - name: "storm-gateway-delay"
+      kind: NetworkChaos
+      duration: "180s"
+      risk_level: low
+      spec:
+        action: delay
+        mode: all
+        selector:
+          namespaces:
+            - rustfs
+          labelSelectors:
+            "app.kubernetes.io/component": "gateway"
+        delay:
+          latency: "80ms"
+          jitter: "30ms"
+        direction: both
+
+    # ── Concurrent fault 3: IO latency on metadata volume ─────────────────────
+    - name: "storm-meta-io-latency"
+      kind: IOChaos
+      duration: "180s"
+      risk_level: medium
+      spec:
+        action: latency
+        mode: all
+        selector:
+          namespaces:
+            - rustfs
+          labelSelectors:
+            "app.kubernetes.io/component": "metadata"
+        volumePath: "/data"
+        path: "**"
+        delay: "30ms"
+        percent: 40
+
+    # ── Concurrent fault 4: CPU stress on OSD ─────────────────────────────────
+    - name: "storm-osd-cpu-stress"
+      kind: StressChaos
+      duration: "180s"
+      risk_level: low
+      spec:
+        mode: fixed-percent
+        value: "50"
+        selector:
+          namespaces:
+            - rustfs
+          labelSelectors:
+            "app.kubernetes.io/component": "osd"
+        stressors:
+          cpu:
+            workers: 2
+            load: 70
+
+validation:
+  object_hash: true
+  metadata: true
+  replica: true
+  sample_size: 2000   # larger sample for storm scenario (higher risk)

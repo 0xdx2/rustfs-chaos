@@ -1,0 +1,165 @@
+[
+  {
+    "type": "phase_start",
+    "phase": "Init",
+    "ts": "2026-03-16T08:33:37.992356Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Init",
+    "ts": "2026-03-16T08:33:38.135328Z",
+    "duration_secs": 0.143
+  },
+  {
+    "type": "phase_start",
+    "phase": "Baseline",
+    "ts": "2026-03-16T08:33:38.135783Z"
+  },
+  {
+    "type": "workload_phase_change",
+    "phase": "Baseline",
+    "ts": "2026-03-16T08:33:38.135869Z"
+  },
+  {
+    "type": "custom",
+    "label": "S3ProbeFailure",
+    "detail": "service error",
+    "ts": "2026-03-16T08:33:38.150952Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Baseline",
+    "ts": "2026-03-16T08:33:58.162563Z",
+    "duration_secs": 20.027
+  },
+  {
+    "type": "phase_start",
+    "phase": "Warmup",
+    "ts": "2026-03-16T08:33:58.162572Z"
+  },
+  {
+    "type": "workload_phase_change",
+    "phase": "Warmup",
+    "ts": "2026-03-16T08:33:58.162648Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Warmup",
+    "ts": "2026-03-16T08:34:28.188277Z",
+    "duration_secs": 30.026
+  },
+  {
+    "type": "phase_start",
+    "phase": "Inject",
+    "ts": "2026-03-16T08:34:28.188303Z"
+  },
+  {
+    "type": "chaos_injected",
+    "step": "osd-podkill-single",
+    "kind": "PodChaos",
+    "cr_name": "962d2204-bb74-4b60-bd29-94334e0cbbed",
+    "ts": "2026-03-16T08:35:06.787921Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Inject",
+    "ts": "2026-03-16T08:35:06.787926Z",
+    "duration_secs": 38.599
+  },
+  {
+    "type": "phase_start",
+    "phase": "Observe",
+    "ts": "2026-03-16T08:35:06.790569Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Observe",
+    "ts": "2026-03-16T08:36:06.849004Z",
+    "duration_secs": 60.058
+  },
+  {
+    "type": "phase_start",
+    "phase": "Recover",
+    "ts": "2026-03-16T08:36:06.849026Z"
+  },
+  {
+    "type": "chaos_recovered",
+    "step": "osd-podkill-single",
+    "cr_name": "962d2204-bb74-4b60-bd29-94334e0cbbed",
+    "ts": "2026-03-16T08:38:49.939614Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Recover",
+    "ts": "2026-03-16T08:38:59.955453Z",
+    "duration_secs": 173.106
+  },
+  {
+    "type": "phase_start",
+    "phase": "Inject",
+    "ts": "2026-03-16T08:38:59.957981Z"
+  },
+  {
+    "type": "chaos_injected",
+    "step": "osd-network-loss-30pct",
+    "kind": "NetworkChaos",
+    "cr_name": "0a09057f-a6c0-4821-9043-1bcc33b2f909",
+    "ts": "2026-03-16T08:39:15.969014Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Inject",
+    "ts": "2026-03-16T08:39:15.969019Z",
+    "duration_secs": 16.012
+  },
+  {
+    "type": "phase_start",
+    "phase": "Observe",
+    "ts": "2026-03-16T08:39:15.969507Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Observe",
+    "ts": "2026-03-16T08:40:16.040390Z",
+    "duration_secs": 60.071
+  },
+  {
+    "type": "phase_start",
+    "phase": "Recover",
+    "ts": "2026-03-16T08:40:16.040410Z"
+  },
+  {
+    "type": "chaos_recovered",
+    "step": "osd-network-loss-30pct",
+    "cr_name": "0a09057f-a6c0-4821-9043-1bcc33b2f909",
+    "ts": "2026-03-16T08:40:43.040310Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Recover",
+    "ts": "2026-03-16T08:40:53.054944Z",
+    "duration_secs": 37.014
+  },
+  {
+    "type": "phase_start",
+    "phase": "Validate",
+    "ts": "2026-03-16T08:41:48.693837Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Validate",
+    "ts": "2026-03-16T08:41:52.475784Z",
+    "duration_secs": 3.782
+  },
+  {
+    "type": "phase_start",
+    "phase": "Report",
+    "ts": "2026-03-16T08:41:52.475801Z"
+  },
+  {
+    "type": "phase_end",
+    "phase": "Report",
+    "ts": "2026-03-16T08:41:52.475807Z",
+    "duration_secs": 0.0
+  }
+]

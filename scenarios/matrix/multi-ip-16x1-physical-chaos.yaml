@@ -1,0 +1,70 @@
+suite:
+  name: "rustfs-multiip-16x1-chaos"
+  target:
+    mode: physical
+    namespace: rustfs
+    manual_chaos: true
+  observability:
+    # prometheus: http://10.0.10.5:9090
+  stop_conditions:
+    max_5xx_rate: 0.2
+    unrecovered_minutes: 30
+    abort_on_corruption: true
+
+workload:
+  clients: 10
+  driver: minio_warp
+  duration: 10min
+  s3:
+    endpoint: http://localhost:9002
+    access_key: rustfsadmin
+    secret_key: rustfsadmin
+    bucket: test
+    region: us-east-1
+    force_path_style: true
+  object_sizes_bytes: [1024, 4096, 65536, 1048576, 8388608]
+  
+  scenario_matrix:
+    target_modes: [k8s, k3s, physical]
+    profiles:
+      - topology_16x1_all_chaos
+      - threads_128_all_chaos
+    collect_perf_metrics: true
+
+chaos:
+  strategy: deterministic
+  seed: 20260313
+  steps:
+    - name: osd-podkill-single
+      kind: PodChaos
+      duration: 60s
+      risk_level: low
+      # manual: true   ← uncomment to force manual gate for this step only
+      spec:
+        action: pod-kill
+        mode: one
+        selector:
+          namespaces: [rustfs]
+          labelSelectors:
+            app.kubernetes.io/component: osd
+    - name: osd-network-loss-30pct
+      kind: NetworkChaos
+      duration: 60s
+      risk_level: medium
+      # manual: false  ← uncomment to skip manual gate for this step (use chaosd)
+      spec:
+        action: loss
+        mode: all
+        selector:
+          namespaces: [rustfs]
+          labelSelectors:
+            app.kubernetes.io/component: osd
+        loss:
+          loss: "30"
+          correlation: "25"
+
+validation:
+  object_hash: true
+  metadata: true
+  replica: true
+  sample_size: 1500

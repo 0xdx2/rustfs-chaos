@@ -1,0 +1,15 @@
+suite:
+  name: "rustfs-podkill-local-kind"
+  target:
+    mode: k8s
+    namespace: rustfs
+    kubeconfig: ~/.kube/config      # kind 自动写入这里
+
+workload:
+  clients: 50                       # Mac 资源有限，降低并发
+  duration: 30m
+  s3:
+    endpoint: "http://localhost:9000"   # kind extraPortMappings 映射到宿主机
+    access_key: "rustfsadmin"
+    secret_key: "rustfsadmin"
+    bucket: "rustfs-chaos-bench"

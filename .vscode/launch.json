@@ -1,0 +1,29 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "run podkill run",
+            "type": "lldb",
+            "request": "launch",
+            "env": {
+                "RUST_LOG": "rustfs_chaos_suite=debug,kube=warn,aws_sdk_s3=warn,reqwest=warn",
+                "PATH": "/Users/damonxue/go/bin:/usr/local/bin:/usr/bin:/bin"
+            },
+            "cargo": {
+                "args": [
+                    "run",
+                    "--",
+                    "--config",
+                    "scenarios/matrix/kind-physical-all-chaos.yaml",
+                    "--output-dir",
+                    "./reports",
+                    "run"
+                ],
+            },
+            "cwd": "${workspaceRoot}"
+        }
+    ]
+}
